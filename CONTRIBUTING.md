@@ -28,18 +28,19 @@ pip install -r requirements.txt -r requirements-dev.txt
 pre-commit install --hook-type pre-commit --hook-type commit-msg
 ```
 
-Lệnh cuối cài các hook: mỗi lần `git commit`, code được tự kiểm tra và định dạng,
-commit message sai quy ước sẽ bị chặn.
+Lệnh cuối cài các hook: mỗi lần `git commit`, code được tự kiểm tra và định
+dạng, commit message sai quy ước sẽ bị chặn.
 
-Mỗi lần mở terminal mới phải kích hoạt lại venv. Đã kích hoạt thì đầu dòng lệnh có `(.venv)`.
+Mỗi lần mở terminal mới phải kích hoạt lại venv. Đã kích hoạt thì đầu dòng lệnh
+có `(.venv)`.
 
 ## 2. Các nhánh
 
-| Nhánh | Vai trò | Ai được merge vào |
-|---|---|---|
-| `main` | Bản ổn định, luôn demo được. Chỉ cập nhật ở mỗi checkpoint | Chỉ merge từ `develop`, qua Pull Request |
-| `develop` | Nhánh tích hợp, nơi gom code của cả nhóm. Luôn phải chạy được | Merge từ nhánh làm việc, qua Pull Request |
-| `feature/...`, `fix/...`, ... | Nhánh làm việc của từng người, mỗi việc một nhánh | Không ai merge vào; xóa sau khi merge xong |
+| Nhánh                         | Vai trò                                                       | Ai được merge vào                          |
+| ----------------------------- | ------------------------------------------------------------- | ------------------------------------------ |
+| `main`                        | Bản ổn định, luôn demo được. Chỉ cập nhật ở mỗi checkpoint    | Chỉ merge từ `develop`, qua Pull Request   |
+| `develop`                     | Nhánh tích hợp, nơi gom code của cả nhóm. Luôn phải chạy được | Merge từ nhánh làm việc, qua Pull Request  |
+| `feature/...`, `fix/...`, ... | Nhánh làm việc của từng người, mỗi việc một nhánh             | Không ai merge vào; xóa sau khi merge xong |
 
 **Không bao giờ commit thẳng vào `main` hoặc `develop`.**
 
@@ -91,16 +92,20 @@ git merge origin/develop       # giải quyết xung đột nếu có, rồi com
 
 ### Quy tắc Pull Request
 
-- Mỗi PR làm **một việc**, càng nhỏ càng tốt. Nên mở PR vài ngày một lần, đừng giữ nhánh cả tuần.
-- **Tiêu đề PR viết theo quy ước commit** (mục 4), vì khi squash merge, tiêu đề PR trở thành commit trên `develop`.
+- Mỗi PR làm **một việc**, càng nhỏ càng tốt. Nên mở PR vài ngày một lần, đừng
+  giữ nhánh cả tuần.
+- **Tiêu đề PR viết theo quy ước commit** (mục 4), vì khi squash merge, tiêu đề
+  PR trở thành commit trên `develop`.
 - Cần **ít nhất một người khác** xem và bấm Approve trước khi merge.
 - Người mở PR là người bấm merge, chọn **Squash and merge**.
 
 ### Đưa `develop` lên `main` (ở mỗi checkpoint)
 
-Khi `develop` đạt một checkpoint (ví dụ peer hiện/mất trên 2 máy), cả nhóm thử trên 2–3 máy, rồi:
+Khi `develop` đạt một checkpoint (ví dụ peer hiện/mất trên 2 máy), cả nhóm thử
+trên 2–3 máy, rồi:
 
-1. Mở PR từ `develop` vào `main`, tiêu đề ví dụ `release: checkpoint 2 - peer discovery`.
+1. Mở PR từ `develop` vào `main`, tiêu đề ví dụ
+   `release: checkpoint 2 - peer discovery`.
 2. Merge bằng **Create a merge commit** (không squash).
 3. Gắn tag:
 
@@ -110,38 +115,42 @@ git tag -a v0.2 -m "Checkpoint 2: peer discovery"
 git push origin v0.2
 ```
 
-| Tag | Checkpoint |
-|---|---|
+| Tag    | Checkpoint                             |
+| ------ | -------------------------------------- |
 | `v0.1` | Bước 1: demo hai chương trình gửi/nhận |
-| `v0.2` | Bước 2: peer hiện/mất trên 2+ máy |
-| `v0.3` | Bước 3: chat hai chiều |
-| `v0.4` | Bước 4: gửi file trong lúc chat |
-| `v1.0` | Bước 5: bản nộp |
+| `v0.2` | Bước 2: peer hiện/mất trên 2+ máy      |
+| `v0.3` | Bước 3: chat hai chiều                 |
+| `v0.4` | Bước 4: gửi file trong lúc chat        |
+| `v1.0` | Bước 5: bản nộp                        |
 
 ## 4. Commit message
 
-Theo [Conventional Commits](https://www.conventionalcommits.org/), viết bằng tiếng Anh:
+Theo [Conventional Commits](https://www.conventionalcommits.org/), viết bằng
+tiếng Anh:
 
 ```
 <type>(<scope>): <description>
 ```
 
-| Type | Khi nào |
-|---|---|
-| `feat` | Thêm tính năng |
-| `fix` | Sửa lỗi |
-| `docs` | Tài liệu |
-| `test` | Thêm hoặc sửa test |
+| Type       | Khi nào                              |
+| ---------- | ------------------------------------ |
+| `feat`     | Thêm tính năng                       |
+| `fix`      | Sửa lỗi                              |
+| `docs`     | Tài liệu                             |
+| `test`     | Thêm hoặc sửa test                   |
 | `refactor` | Sửa cấu trúc code, không đổi hành vi |
-| `style` | Định dạng, không đổi logic |
-| `chore` | Cấu hình, thư viện, việc lặt vặt |
-| `ci` | Sửa GitHub Actions |
-| `release` | Đưa `develop` lên `main` |
+| `style`    | Định dạng, không đổi logic           |
+| `chore`    | Cấu hình, thư viện, việc lặt vặt     |
+| `ci`       | Sửa GitHub Actions                   |
+| `release`  | Đưa `develop` lên `main`             |
 
-Scope theo module: `discovery`, `chat`, `file`, `framing`, `state`, `ui`, `protocol`. Có thể bỏ scope.
+Scope theo module: `discovery`, `chat`, `file`, `framing`, `state`, `ui`,
+`protocol`. Có thể bỏ scope.
 
 Quy tắc mô tả:
-- Động từ nguyên mẫu, dạng mệnh lệnh: `add`, `fix`, `remove` (không phải `added`, `adds`).
+
+- Động từ nguyên mẫu, dạng mệnh lệnh: `add`, `fix`, `remove` (không phải
+  `added`, `adds`).
 - Chữ đầu viết thường, không có dấu chấm cuối, dưới 72 ký tự.
 
 ```
@@ -153,10 +162,11 @@ test(framing): cover split and merged frames
 
 ## 5. Quy ước code
 
-Định dạng, lỗi style và quy tắc đặt tên được `ruff` tự kiểm tra (cấu hình trong `pyproject.toml`).
-Ngoài ra, cả nhóm thống nhất:
+Định dạng, lỗi style và quy tắc đặt tên được `ruff` tự kiểm tra (cấu hình trong
+`pyproject.toml`). Ngoài ra, cả nhóm thống nhất:
 
 **Đặt tên** (theo PEP 8)
+
 - Hàm, biến, tên file: `snake_case`
 - Hằng số: `UPPER_CASE`
 - Lớp: `PascalCase`
@@ -169,5 +179,5 @@ Ngoài ra, cả nhóm thống nhất:
 ruff check .            # lỗi code
 ruff format .           # tự định dạng
 pytest                  # chạy test
-python main.py --name Test --port 5000    # chạy thử thật
+python src/main.py --name Test --port 5000    # chạy thử thật
 ```
