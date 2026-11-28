@@ -81,10 +81,9 @@ def parse_hello(data: bytes) -> tuple[str, int, str] | None:
     if len(name) <= 0 or len(name.encode("utf-8")) > 32 or name.strip() != name or "  " in name:
         return None
 
-    try:
-        tcp_port = int(port_text)
-    except ValueError:
+    if not (port_text.isascii() and port_text.isdigit()):
         return None
+    tcp_port = int(port_text)
 
     if tcp_port <= 0 or tcp_port > 65535:
         return None
