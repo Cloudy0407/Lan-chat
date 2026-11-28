@@ -25,7 +25,7 @@ def start(app: AppState, ui: ConsoleUI) -> bool:
     _app = app
     _ui = ui
     _sock = _make_socket()
-    _ui.print_safe("Đang kiểm tra tên...")
+    _ui.print_safe("[*] Checking whether the name is available...")
     if _name_is_taken(NAME_CHECK_WAIT):
         _sock.close()
         _sock = None
@@ -132,8 +132,8 @@ def _listener() -> None:
             data, addr = _sock.recvfrom(1024)
         except OSError:
             if _app.is_stopped():
-                break  # socket bị stop() đóng: thoát bình thường
-            continue  # lỗi mạng tạm thời: nghe tiếp
+                break
+            continue
 
         hello = parse_hello(data)
         if hello is None:
@@ -148,7 +148,7 @@ def _listener() -> None:
                     name,
                     ip,
                     tcp_port,
-                    f"[!] Có người khác đang dùng tên '{name}' ({ip}:{tcp_port})",
+                    format_error(f"Another user is using your name '{name}' ({ip}:{tcp_port})"),
                 )
             continue
 
@@ -160,7 +160,7 @@ def _listener() -> None:
                 name,
                 ip,
                 tcp_port,
-                f"[!] Tên '{name}' đã có người dùng, bỏ qua gói từ {ip}:{tcp_port}",
+                format_error(f"Name '{name}' is already taken, ignoring {ip}:{tcp_port}"),
             )
 
 
@@ -179,58 +179,4 @@ def send_hello_now() -> None:
         _sock.sendto(packet, (BROADCAST_ADDR, PORT))
     except OSError:
         if not _app.is_stopped():
-            _ui.print_safe(format_error("Không gửi được HELLO, kiểm tra kết nối mạng"))
-
-
-def cmd_status(arg: str) -> None:
-    """Handle /status online|away."""
-    new_status = arg.strip()
-    if new_status not in VALID_STATUSES:
-        _ui.print_safe(format_error("Cách dùng: /status online|away"))
-        return
-    if new_status == _app.get_status():
-        _ui.print_safe(f"Bạn đang ở trạng thái {new_status} rồi")
-        return
-    _app.set_status(new_status)
-    send_hello_now()
-    _ui.print_safe(f"Đã đổi trạng thái thành {new_status}")
-
-
-def cmd_list(arg: str) -> None:
-    """Handle /list."""
-    peers = _app.list_peers()
-    if not peers:
-        _ui.print_safe("Chưa có ai online")
-        return
-    for peer in peers:
-        _ui.print_safe(f"{peer.name:<16} {peer.status:<7} {peer.ip}:{peer.tcp_port}")
-
-
-if __name__ == "__main__":
-    import sys
-
-    app = AppState(sys.argv[1], int(sys.argv[2]))
-    ui = ConsoleUI(app)
-    if not start(app, ui):
-        print(format_error(f"Tên '{app.self_name}' đã có người dùng. Hãy chọn tên khác."))
-        sys.exit(1)
-
-    COMMANDS = {"/list": cmd_list, "/status": cmd_status}
-    while True:
-        line = ui.read_line()
-        if line is None:
-            break
-        line = line.strip()
-        if not line:
-            continue
-        if line == "/quit":
-            break
-        command, _, arg = line.partition(" ")
-        handler = COMMANDS.get(command)
-        if handler is None:
-            ui.print_safe(format_error("Lệnh: /list, /status online|away, /quit"))
-            continue
-        handler(arg)
-
-    app.request_stop()
-    stop()
+            _ui.print_safe(format_error("Could not send HELLO, check your network connection"))
