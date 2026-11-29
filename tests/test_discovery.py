@@ -56,7 +56,7 @@ def test_invalid_packets_return_none(packet):
     assert parse_hello(packet) is None
 
 
-@pytest.mark.parametrize("port_text", [" 6000", "+6000", "6_000", "6_000", "６０００"])
+@pytest.mark.parametrize("port_text", [" 6000", "6000 ", "+6000", "6_000", "６０００"])
 def test_port_must_be_plain_digits(port_text):
     assert parse_hello(f"HELLO|Minh|{port_text}|online".encode()) is None
 
