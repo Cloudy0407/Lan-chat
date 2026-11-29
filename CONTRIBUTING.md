@@ -9,8 +9,8 @@ Cả nhóm dùng **Python 3.12** (kiểm tra bằng `python --version`).
 **Linux / macOS**
 
 ```bash
-git clone https://github.com/<owner>/<repo>.git
-cd <repo>
+git clone https://github.com/Cloudy0407/Lan-chat.git
+cd Lan-chat
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
@@ -20,8 +20,8 @@ pre-commit install --hook-type pre-commit --hook-type commit-msg
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/<owner>/<repo>.git
-cd <repo>
+git clone https://github.com/Cloudy0407/Lan-chat.git
+cd Lan-chat
 py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt -r requirements-dev.txt
@@ -141,7 +141,6 @@ tiếng Anh:
 | `refactor` | Sửa cấu trúc code, không đổi hành vi |
 | `style`    | Định dạng, không đổi logic           |
 | `chore`    | Cấu hình, thư viện, việc lặt vặt     |
-| `ci`       | Sửa GitHub Actions                   |
 | `release`  | Đưa `develop` lên `main`             |
 
 Scope theo module: `discovery`, `chat`, `file`, `framing`, `state`, `ui`,
